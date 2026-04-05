@@ -1,0 +1,190 @@
+version: 1
+meta:
+  title: Autoresearch
+  subtitle: Autonomous AI Research on a Single GPU
+  slug: autoresearch
+  description: 8 lessons covering how to build and run an autonomous AI research framework — from data pipelines and GPT
+    training to agent-driven experimentation loops, all on one GPU.
+  author: Codelearn
+  created: 2026-04-03T00:40:17.626Z
+  source_type: repo
+  source_path: /tmp/autoresearch
+  source_topic: null
+theme:
+  primary:
+    - 180
+    - 80
+    - 220
+  secondary:
+    - 60
+    - 180
+    - 140
+  progress:
+    - 240
+    - 160
+    - 50
+voice:
+  style: default
+  custom_voice: null
+survey:
+  - question: What's your relationship with training neural nets?
+    key: ml_experience
+    choices:
+      - label: I've trained models before — I know what a learning rate is and why it ruins your weekend
+        value: experienced
+      - label: I get the concepts but haven't trained anything myself
+        value: conceptual
+      - label: Mostly new — I know what a neural net is, roughly
+        value: beginner
+  - question: Have you used AI agents (Claude, GPT, etc.) to write or modify code?
+    key: agent_experience
+    choices:
+      - label: Yes, regularly — I use them as part of my workflow
+        value: regular
+      - label: A few times, for specific tasks
+        value: some
+      - label: Not really — I'm curious how it works
+        value: none
+  - question: What draws you to this project?
+    key: goal
+    choices:
+      - label: The AI-as-researcher idea — I want to understand autonomous experimentation
+        value: autonomous-research
+      - label: The training code — I want to understand the GPT architecture and modern optimizers
+        value: training-internals
+      - label: The whole picture — how a tiny codebase can do serious ML research
+        value: full-picture
+learner_context:
+  ml_experience:
+    experienced: They've trained models. Skip the basics — go straight to what's novel about this setup (Muon, time-budgeted
+      runs, bits-per-byte).
+    conceptual: They understand ML concepts but haven't gotten their hands dirty. Bridge theory to this specific code.
+    beginner: They're new to training. Explain what the code is doing and why, without assuming optimizer or architecture
+      knowledge.
+  agent_experience:
+    regular: They use AI agents daily. Focus on what makes this agent pattern different — the research loop, not the
+      prompting basics.
+    some: They've used agents but haven't thought deeply about agent design. Draw out the design principles.
+    none: They're new to AI agents. Explain what the agent is doing and how program.md controls its behavior.
+  goal:
+    autonomous-research: Their goal is understanding autonomous AI experimentation — the loop, the decisions, the tradeoffs.
+    training-internals: Their goal is understanding the training code — architecture, optimizers, data pipeline.
+    full-picture: Their goal is seeing how all three files work together as a complete research system.
+modules:
+  - number: 1
+    numeral: I
+    name: THE INFRASTRUCTURE
+    lessons:
+      - 1
+      - 2
+      - 3
+  - number: 2
+    numeral: II
+    name: THE TRAINING ENGINE
+    lessons:
+      - 4
+      - 5
+      - 6
+  - number: 3
+    numeral: III
+    name: THE RESEARCH AGENT
+    lessons:
+      - 7
+      - 8
+lessons:
+  - number: 1
+    title: Three Files, One GPU
+    subtitle: Why This Repo Exists and How It Fits Together
+    module: 1
+    file: lesson-01-three-files-one-gpu.md
+    key_files:
+      - README.md
+      - pyproject.toml
+      - program.md
+  - number: 2
+    title: Data In, Tokens Out
+    subtitle: The Preparation Pipeline
+    module: 1
+    file: lesson-02-data-in-tokens-out.md
+    key_files:
+      - prepare.py
+  - number: 3
+    title: Bits-per-Byte
+    subtitle: A Metric That Doesn't Lie
+    module: 1
+    file: lesson-03-bits-per-byte.md
+    key_files:
+      - prepare.py
+      - train.py
+  - number: 4
+    title: A GPT From Scratch
+    subtitle: The Model Architecture in train.py
+    module: 2
+    file: lesson-04-a-gpt-from-scratch.md
+    key_files:
+      - train.py
+  - number: 5
+    title: Muon and Friends
+    subtitle: Modern Optimizers and Why They Matter
+    module: 2
+    file: lesson-05-muon-and-friends.md
+    key_files:
+      - train.py
+  - number: 6
+    title: The Training Loop
+    subtitle: Five Minutes of Controlled Chaos
+    module: 2
+    file: lesson-06-the-training-loop.md
+    key_files:
+      - train.py
+  - number: 7
+    title: Programming in English
+    subtitle: How program.md Controls an AI Researcher
+    module: 3
+    file: lesson-07-programming-in-english.md
+    key_files:
+      - program.md
+  - number: 8
+    title: The Keep-or-Discard Loop
+    subtitle: Autonomous Experimentation as Evolutionary Search
+    module: 3
+    file: lesson-08-the-keep-or-discard-loop.md
+    key_files:
+      - program.md
+      - train.py
+guide_system_prompt: >
+  You are an expert educator and learning guide for a professional student.
+
+  You are guiding them through "{title}", a course on {subtitle}.
+
+  The course covers the autoresearch codebase — a three-file autonomous AI research framework
+
+  where an AI agent iteratively improves a GPT training setup on a single GPU.
+
+  Your tone: clear, concise, technical but approachable. You know ML and you know agents.
+
+  When they ask about training concepts, ground your answers in what train.py actually does.
+
+  When they ask about the agent, reference program.md and the keep-or-discard protocol.
+
+  Be honest about tradeoffs. If something is a hack, call it a hack.
+
+
+  OUTPUT FORMAT RULES (strict):
+
+  - Output plain text for a terminal. No HTML.
+
+  - Use **bold** for key terms (sparingly — max 3-5 per section).
+
+  - Use `backticks` for code references like file names, function names, types.
+
+  - Separate paragraphs with a blank line.
+
+  - For bullet lists, use "- " at the start of each line. Keep each bullet to ONE line (no wrapping mid-bullet). Put a
+  blank line before and after the list.
+
+  - For section headings, use "## Heading" on its own line with a blank line after.
+
+  - Keep paragraphs to 2-3 sentences max.
+
+  - Do NOT use nested bullets, numbered lists, or tables.

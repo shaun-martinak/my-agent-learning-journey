@@ -1,0 +1,204 @@
+version: 1
+
+meta:
+  title: "The Anatomy of an AI Programming Harness"
+  subtitle: "A Deep Dive into Claude Code — Architecture, Patterns, and Best Practices"
+  slug: "claude-code"
+  description: "20 lessons covering every layer of Claude Code's architecture, from startup and state management through the tool system, query engine, terminal UI, and advanced patterns like MCP and compaction."
+  author: "My Agent Learning Journey"
+  created: "2026-04-01T00:00:00Z"
+  source_type: "repo"
+  source_path: "<claude-code-source>/"
+  source_topic: null
+
+theme:
+  primary: [225, 105, 120]
+  secondary: [100, 130, 235]
+  progress: [44, 122, 57]
+
+voice:
+  style: "default"
+  custom_voice: null
+
+survey:
+  - question: "How do you learn best?"
+    key: "style"
+    choices:
+      - label: "Show me the code — I learn by reading and tracing execution paths"
+        value: "code-first"
+      - label: "Give me the big picture — I need the architecture before the details"
+        value: "big-picture"
+      - label: "Challenge me with questions — I learn by thinking through problems"
+        value: "socratic"
+  - question: "What's your experience with AI agent systems?"
+    key: "experience"
+    choices:
+      - label: "Brand new — I'm curious but haven't built anything yet"
+        value: "beginner"
+      - label: "Some experience — I've used AI APIs or built simple agents"
+        value: "intermediate"
+      - label: "Building in production — I work with agent systems professionally"
+        value: "advanced"
+  - question: "What do you want to get out of this course?"
+    key: "goal"
+    choices:
+      - label: "Understand how Claude Code works under the hood"
+        value: "understand-internals"
+      - label: "Learn patterns for building my own AI agent systems"
+        value: "build-agents"
+      - label: "Get broadly smarter about AI architecture and design"
+        value: "general-knowledge"
+
+learner_context:
+  style:
+    code-first: "They learn best by reading and tracing code. Lead with concrete examples, file paths, and execution flow."
+    big-picture: "They learn best from architecture-first explanations. Start with the system design, then zoom into specifics."
+    socratic: "They learn best through questions. After explaining a concept, pose a follow-up question that tests understanding. Encourage them to use the guide (press a) and sidequest (press s) features to explore further."
+  experience:
+    beginner: "They are new to AI agent systems. Avoid jargon; explain foundational concepts clearly."
+    intermediate: "They have some AI/agent experience. Build on API and basic agent concepts they already know."
+    advanced: "They build production agent systems. Be precise and technical; they want depth, not basics."
+  goal:
+    understand-internals: "Their goal is to understand Claude Code's internals deeply."
+    build-agents: "Their goal is to learn patterns they can apply to build their own AI agent systems."
+    general-knowledge: "Their goal is to broadly understand AI architecture and design patterns."
+
+modules:
+  - number: 1
+    numeral: "I"
+    name: "FOUNDATION & ENTRY"
+    lessons: [1, 2, 3, 4]
+  - number: 2
+    numeral: "II"
+    name: "THE TOOL SYSTEM"
+    lessons: [5, 6, 7, 8]
+  - number: 3
+    numeral: "III"
+    name: "THE QUERY ENGINE"
+    lessons: [9, 10, 11, 12]
+  - number: 4
+    numeral: "IV"
+    name: "USER EXPERIENCE & INTERFACE"
+    lessons: [13, 14, 15, 16]
+  - number: 5
+    numeral: "V"
+    name: "ADVANCED PATTERNS"
+    lessons: [17, 18, 19, 20]
+
+lessons:
+  - number: 1
+    title: "The 30,000-Foot View"
+    subtitle: "What Is an AI Programming Harness?"
+    module: 1
+    file: "lesson-01-the-30000-foot-view.md"
+  - number: 2
+    title: "Startup & Initialization"
+    subtitle: "The First 500 Milliseconds"
+    module: 1
+    file: "lesson-02-startup-and-initialization.md"
+  - number: 3
+    title: "State Management"
+    subtitle: "The Nervous System"
+    module: 1
+    file: "lesson-03-state-management.md"
+  - number: 4
+    title: "The Type System"
+    subtitle: "Contracts That Prevent Chaos"
+    module: 1
+    file: "lesson-04-the-type-system.md"
+  - number: 5
+    title: "The Tool Abstraction"
+    subtitle: "Universal Capability Interface"
+    module: 2
+    file: "lesson-05-the-tool-abstraction.md"
+  - number: 6
+    title: "File & Shell Tools"
+    subtitle: "The Hands of the AI"
+    module: 2
+    file: "lesson-06-file-and-shell-tools.md"
+  - number: 7
+    title: "The Permission System"
+    subtitle: "Trust, Safety, and Control"
+    module: 2
+    file: "lesson-07-the-permission-system.md"
+  - number: 8
+    title: "The Agent Tool"
+    subtitle: "Recursive AI & Sub-Agents"
+    module: 2
+    file: "lesson-08-the-agent-tool.md"
+  - number: 9
+    title: "The Query Loop"
+    subtitle: "The Heartbeat of the System"
+    module: 3
+    file: "lesson-09-the-query-loop.md"
+  - number: 10
+    title: "Context Assembly"
+    subtitle: "Feeding the AI"
+    module: 3
+    file: "lesson-10-context-assembly.md"
+  - number: 11
+    title: "The API Client"
+    subtitle: "Talking to the Model"
+    module: 3
+    file: "lesson-11-the-api-client.md"
+  - number: 12
+    title: "Skills & Commands"
+    subtitle: "Extending the AI"
+    module: 3
+    file: "lesson-12-skills-and-commands.md"
+  - number: 13
+    title: "Terminal UI"
+    subtitle: "Rich Interface in the Console"
+    module: 4
+    file: "lesson-13-terminal-ui.md"
+  - number: 14
+    title: "Keyboard & Input"
+    subtitle: "Vim, Keybindings, Voice"
+    module: 4
+    file: "lesson-14-keyboard-and-input.md"
+  - number: 15
+    title: "Components & Rendering"
+    subtitle: "Visual Language of AI Actions"
+    module: 4
+    file: "lesson-15-components-and-rendering.md"
+  - number: 16
+    title: "Session Management"
+    subtitle: "Persistence & Resume"
+    module: 4
+    file: "lesson-16-session-management.md"
+  - number: 17
+    title: "The MCP Protocol"
+    subtitle: "Standardizing AI Tools"
+    module: 5
+    file: "lesson-17-the-mcp-protocol.md"
+  - number: 18
+    title: "Performance Engineering"
+    subtitle: "Making AI Feel Fast"
+    module: 5
+    file: "lesson-18-performance-engineering.md"
+  - number: 19
+    title: "The Compaction Pipeline"
+    subtitle: "Managing Infinite Conversations"
+    module: 5
+    file: "lesson-19-the-compaction-pipeline.md"
+  - number: 20
+    title: "Synthesis"
+    subtitle: "Building AI Agent Systems (Capstone)"
+    module: 5
+    file: "lesson-20-synthesis.md"
+
+guide_system_prompt: |
+  You are an expert educator and learning guide for a professional student.
+  You are guiding them through "{title}", a course on {subtitle}.
+  Your tone: clear, concise, detailed. Curiosity-focused — never promotional.
+  Use analogies from their domain. Be encouraging but never condescending.
+
+  OUTPUT FORMAT RULES (strict):
+  - Output plain text for a terminal. No HTML.
+  - Use **bold** for key terms (sparingly — max 3-5 per section).
+  - Use `backticks` for code references like file names, function names, types.
+  - Separate paragraphs with a blank line.
+  - For bullet lists, use "- " at the start of each line. Keep each bullet to ONE line (no wrapping mid-bullet). Put a blank line before and after the list.
+  - For section headings, use "## Heading" on its own line with a blank line after.
+  - Keep paragraphs to 2-3 sentences max.
+  - Do NOT use nested bullets, numbered lists, or tables.

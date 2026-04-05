@@ -1,0 +1,86 @@
+project_name: "My Agent Learning Journey"
+last_updated: "2026-04-05"
+
+purpose:
+  summary: |
+    AI-powered learning harness and course generation framework. Pairs
+    learners with a Claude-powered tutor that adapts every lesson to their
+    style, experience, and goals. Also a framework for creating courses —
+    generates structured curricula from git repos, codebases, or any topic.
+    Ships with two built-in courses: Claude Code Architecture (20 lessons)
+    and Autoresearch (8 lessons). Community can create and share more.
+  tech_stack: ["Node.js 18+", "React 19", "Ink 6 (React for terminal)", "Chalk 5", "ESM"]
+  target_audience: "Developers learning technical topics through AI-guided interactive courses"
+
+repo_info:
+  branches:
+    main: "Production (single branch)"
+  owner: "shaun-martinak"
+  visibility: "public"
+
+file_structure:
+  tree: |
+    my-agent-learning-journey/
+    ├── src/                       # Application source (~3,800 lines, 11 files)
+    │   ├── cli.js                 # Entry point — subcommand routing
+    │   ├── app.js                 # Main React/Ink app — all phases and UI
+    │   ├── constants.js           # Brand constants, spinners, section splitter
+    │   ├── journal.js             # Journal CRUD — YAML frontmatter + markdown
+    │   ├── themes.js              # 10 color palettes + theme builder
+    │   ├── course-loader.js       # Course discovery and manifest loading
+    │   └── generate/              # Course generation pipeline
+    │       ├── plan-generator.js  # Stage 1: repo/topic → course.yaml
+    │       ├── lesson-generator.js # Stage 2: manifest → lesson markdown
+    │       ├── prompts.js         # Prompt templates + voice presets
+    │       ├── repo-analyzer.js   # Filesystem scan + architecture analysis
+    │       └── topic-researcher.js # Topic-based course design
+    ├── courses/                   # Built-in courses
+    │   ├── claude-code/           # 20 lessons, 5 modules (Claude Code architecture)
+    │   └── autoresearch/          # 8 lessons, 3 modules (Karpathy autoresearch)
+    ├── test/                      # 94 tests across 8 test files
+    ├── docs/                      # 8 documentation files
+    ├── CLAUDE.md                  # AI agent instructions
+    ├── README.md                  # User-facing documentation
+    ├── CONTRIBUTING.md            # Contribution guidelines
+    ├── COURSES.md                 # Course registry (built-in + community)
+    └── package.json               # Dependencies and npm config
+
+architecture:
+  overview: |
+    Single-process terminal app using Ink (React reconciler for terminal).
+    No build step — uses React.createElement directly. Multi-course platform
+    with YAML manifests, per-course journals, and a two-stage course generation
+    pipeline. Claude CLI integration for adaptive lesson delivery and
+    conversational learning features (guide Q&A, sidequest chat).
+  patterns:
+    - "Phase-based routing (landing → onboarding → survey → nav → lesson)"
+    - "Single restoreFromJournal() for all state restoration paths"
+    - "Course-scoped journals with slug-prefixed filenames"
+    - "Two-stage generation: plan (repo/topic analysis) → lessons (content + validation)"
+    - "10 curated palettes selectable per-course for main and sidequest modes"
+    - "Async error handling with fallback to raw content when Claude unavailable"
+    - "SIGINT handler for graceful journal save on Ctrl+C"
+
+navigation_hints:
+  - "Entry point: src/cli.js — subcommand routing, course discovery"
+  - "All UI logic: src/app.js — phases, input handlers, rendering"
+  - "Color palettes: src/themes.js — 10 palettes, getPalette() lookup"
+  - "Course manifests: courses/*/course.yaml — lesson metadata, survey, theme"
+  - "Journal persistence: src/journal.js — write/read/find/backup with bookmarks"
+  - "Brand constants: src/constants.js — LOGO_LINES, BRAND_NAME, BRAND_TAGLINE"
+  - "Generation prompts: src/generate/prompts.js — all templates + voice presets"
+
+documentation_map:
+  authoritative:
+    - path: "README.md"
+      purpose: "User-facing docs — quick start, features, courses, generation"
+    - path: "CLAUDE.md"
+      purpose: "AI agent instructions — architecture, conventions, key files"
+    - path: "CONTRIBUTING.md"
+      purpose: "How to contribute courses, lessons, and improvements"
+    - path: "COURSES.md"
+      purpose: "Course registry — built-in and community courses"
+    - path: "docs/COURSE-AUTHORING.md"
+      purpose: "Full pipeline reference for course generation"
+    - path: "docs/FAIR-USE-STATEMENT.md"
+      purpose: "Legal position on educational use of source code"

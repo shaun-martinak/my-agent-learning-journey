@@ -1,0 +1,21 @@
+node_modules/
+*.log
+.DS_Store
+
+# User journals and backups (generated at runtime, contain personal data)
+*-journal-*.md
+*-backup-*.md
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# User-generated courses
+.codelearn/
+
+# Temporary files
+tmp/
+
+# Recording assets (local only, not distributed)
+.assets/
